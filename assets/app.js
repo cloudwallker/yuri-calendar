@@ -1,4 +1,4 @@
-import { buildCalendar, parseDateKey, parseDateHash, todayKey } from './calendar.js';
+import { buildCalendar, shiftMonth, parseDateKey, parseDateHash, todayKey } from './calendar.js';
 
 const grid = document.querySelector('#calendar-grid');
 const navigation = document.querySelector('#month-navigation');
@@ -85,7 +85,9 @@ grid.addEventListener('keydown', event => {
   const offsets = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
   let next;
   if (event.key in offsets) next = Math.max(0, Math.min(dateKeys.length - 1, index + offsets[event.key]));
-  else if (event.key === 'Home' || event.key === 'End') {
+  else if (event.key === 'PageUp' || event.key === 'PageDown') {
+    next = dateKeys.indexOf(shiftMonth(button.dataset.date, event.key === 'PageUp' ? -1 : 1));
+  } else if (event.key === 'Home' || event.key === 'End') {
     const monthKeys = dateKeys.filter(key => key.slice(0, 2) === button.dataset.date.slice(0, 2));
     next = dateKeys.indexOf(event.key === 'Home' ? monthKeys[0] : monthKeys.at(-1));
   } else return;
