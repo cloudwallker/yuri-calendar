@@ -24,6 +24,13 @@ export function parseDateKey(key) {
   return { month, day, ordinal: MONTH_LENGTHS.slice(0, month - 1).reduce((sum, length) => sum + length, day) };
 }
 
+export function shiftMonth(key, offset) {
+  const date = parseDateKey(key);
+  if (!date || ![-1, 1].includes(offset)) return null;
+  const month = Math.min(12, Math.max(1, date.month + offset));
+  return pad(month) + '-' + pad(Math.min(date.day, MONTH_LENGTHS[month - 1]));
+}
+
 export function parseDateHash(hash) {
   if (typeof hash !== 'string' || !hash.startsWith('#')) return null;
   const key = hash.slice(1);
