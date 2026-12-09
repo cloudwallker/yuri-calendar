@@ -168,6 +168,16 @@ function closeDate() {
   syncSelection();
 }
 
+function stepDialog(offset) {
+  const index = dateKeys.indexOf(selectedKey);
+  if (index < 0) return;
+  const key = dateKeys[(index + offset + dateKeys.length) % dateKeys.length];
+  history.replaceState(history.state, '', `#${key}`);
+  syncSelection();
+}
+
+document.querySelector('#previous-date').addEventListener('click', () => stepDialog(-1));
+document.querySelector('#next-date').addEventListener('click', () => stepDialog(1));
 document.querySelector('#dialog-close').addEventListener('click', closeDate);
 dialog.addEventListener('cancel', event => {
   event.preventDefault();

@@ -30,6 +30,10 @@ npm run dev
 
 使用月导航查看全年日期；选择日期后打开详情弹窗，也可通过地址片段直接定位，例如 `#02-29`。点击“今天”回到当前日期。
 
+Use the previous and next day buttons in a date dialog to browse across months and the year boundary. The shareable link updates with the selected day.
+
+日期详情支持连续切换前一天和后一天，可跨月、跨年并保留 2 月 29 日。切换时分享链接同步更新。
+
 ## 文件结构
 
 ```text
