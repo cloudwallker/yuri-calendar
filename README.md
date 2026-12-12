@@ -79,3 +79,7 @@ A year-round 366-date calendar with month navigation, shareable date details, vi
 Use Page Up or Page Down on a date to move one month. Shorter months land on their last day, including February 29. Navigation stops at the January and December boundaries.
 
 日期获得焦点后，用 Page Up 或 Page Down 切换月份。目标月份天数不足时落在该月最后一天，二月可到 29 日。一月和十二月为导航边界。
+
+In the date dialog, press Left or Right to step through days, including the December–January wrap. The month indicator and URL follow the displayed date. Escape returns focus to that date.
+
+日期详情中按左右方向键可逐日浏览，支持年末和年初循环切换。月份高亮及网址会同步更新，按 Esc 回到正在查看的日期。
