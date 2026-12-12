@@ -76,9 +76,9 @@ A year-round 366-date calendar with month navigation, shareable date details, vi
 
 全年 366 日期日历，提供月份跳转、可分享的日期详情、可见键盘焦点，以及方向键、Home 和 End 日期导航。
 
-Use Page Up or Page Down on a date to move one month. Shorter months land on their last day, including February 29. Navigation stops at the January and December boundaries.
+With a date button focused, press Page Up for the previous month or Page Down for the next month. Shorter months land on their last day, including February 29. Navigation stops at the January and December boundaries.
 
-日期获得焦点后，用 Page Up 或 Page Down 切换月份。目标月份天数不足时落在该月最后一天，二月可到 29 日。一月和十二月为导航边界。
+日期按钮获得焦点后，按 Page Up 跳到上个月，按 Page Down 跳到下个月。目标月份天数不足时落在该月最后一天，二月可到 29 日。一月和十二月为导航边界。
 
 In the date dialog, press Left or Right to step through days, including the December–January wrap. The month indicator and URL follow the displayed date. Escape returns focus to that date.
 
