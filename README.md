@@ -83,3 +83,11 @@ With a date button focused, press Page Up for the previous month or Page Down fo
 In the date dialog, press Left or Right to step through days, including the December–January wrap. The month indicator and URL follow the displayed date. Escape returns focus to that date.
 
 日期详情中按左右方向键可逐日浏览，支持年末和年初循环切换。月份高亮及网址会同步更新，按 Esc 回到正在查看的日期。
+
+## Jump months in the date dialog
+
+Press Page Up or Page Down to move one month. January 31 moves to February 29. The share link follows the selected date. Escape returns focus to it.
+
+## 在日期详情中跨月
+
+按 Page Up 或 Page Down 切换到相邻月份，1 月 31 日向后翻到 2 月 29 日。分享链接随日期更新，按 Esc 关闭后焦点回到选中的日期。

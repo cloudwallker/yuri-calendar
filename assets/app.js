@@ -74,8 +74,13 @@ for (const month of buildCalendar()) {
 
 const dateKeys = [...dateButtons.keys()];
 
+let focusedDate;
 function setDateFocus(key) {
-  for (const [date, button] of dateButtons) button.tabIndex = date === key ? 0 : -1;
+  const next = dateButtons.get(key);
+  if (!next || next === focusedDate) return;
+  if (focusedDate) focusedDate.tabIndex = -1;
+  next.tabIndex = 0;
+  focusedDate = next;
 }
 
 grid.addEventListener('keydown', event => {
@@ -177,6 +182,11 @@ function stepDialog(offset) {
   const index = dateKeys.indexOf(selectedKey);
   if (index < 0) return;
   const key = dateKeys[(index + offset + dateKeys.length) % dateKeys.length];
+  selectDialogDate(key);
+}
+
+function selectDialogDate(key) {
+  if (!key || key === selectedKey) return;
   history.replaceState(history.state, '', `#${key}`);
   syncSelection();
 }
@@ -186,6 +196,11 @@ document.querySelector('#next-date').addEventListener('click', () => stepDialog(
 document.querySelector('#dialog-close').addEventListener('click', closeDate);
 dialog.addEventListener('keydown', event => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.isComposing) return;
+  if (event.key === 'PageUp' || event.key === 'PageDown') {
+    event.preventDefault();
+    selectDialogDate(adjacentMonth(selectedKey, event.key === 'PageUp' ? -1 : 1));
+    return;
+  }
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
   event.preventDefault();
   stepDialog(event.key === 'ArrowLeft' ? -1 : 1);
