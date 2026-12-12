@@ -75,3 +75,7 @@ package.json        本地运行命令
 A year-round 366-date calendar with month navigation, shareable date details, visible keyboard focus, and arrow-key, Home and End date navigation.
 
 全年 366 日期日历，提供月份跳转、可分享的日期详情、可见键盘焦点，以及方向键、Home 和 End 日期导航。
+
+Use Page Up or Page Down on a date to move one month. Shorter months land on their last day, including February 29. Navigation stops at the January and December boundaries.
+
+日期获得焦点后，用 Page Up 或 Page Down 切换月份。目标月份天数不足时落在该月最后一天，二月可到 29 日。一月和十二月为导航边界。
