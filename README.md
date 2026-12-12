@@ -30,6 +30,10 @@ npm run dev
 
 使用月导航查看全年日期；选择日期后打开详情弹窗，也可通过地址片段直接定位，例如 `#02-29`。点击“今天”回到当前日期。
 
+Use the previous and next day buttons in a date dialog to browse across months and the year boundary. The shareable link updates with the selected day.
+
+日期详情支持连续切换前一天和后一天，可跨月、跨年并保留 2 月 29 日。切换时分享链接同步更新。
+
 ## 文件结构
 
 ```text
@@ -72,4 +76,10 @@ A year-round 366-date calendar with month navigation, shareable date details, vi
 
 全年 366 日期日历，提供月份跳转、可分享的日期详情、可见键盘焦点，以及方向键、Home 和 End 日期导航。
 
-Use Page Up and Page Down on a focused day to jump one month. Shorter months select their last day. 焦点位于日期按钮时，按 Page Up 或 Page Down 可按月跳转，目标月份天数不足时停在该月末日。
+With a date button focused, press Page Up for the previous month or Page Down for the next month. Shorter months land on their last day, including February 29. Navigation stops at the January and December boundaries.
+
+日期按钮获得焦点后，按 Page Up 跳到上个月，按 Page Down 跳到下个月。目标月份天数不足时落在该月最后一天，二月可到 29 日。一月和十二月为导航边界。
+
+In the date dialog, press Left or Right to step through days, including the December–January wrap. The month indicator and URL follow the displayed date. Escape returns focus to that date.
+
+日期详情中按左右方向键可逐日浏览，支持年末和年初循环切换。月份高亮及网址会同步更新，按 Esc 回到正在查看的日期。

@@ -1,4 +1,4 @@
-import { buildCalendar, shiftMonth, parseDateKey, parseDateHash, todayKey } from './calendar.js';
+import { adjacentMonth, buildCalendar, parseDateKey, parseDateHash, todayKey } from './calendar.js';
 
 const grid = document.querySelector('#calendar-grid');
 const navigation = document.querySelector('#month-navigation');
@@ -86,12 +86,14 @@ grid.addEventListener('keydown', event => {
   let next;
   if (event.key in offsets) next = Math.max(0, Math.min(dateKeys.length - 1, index + offsets[event.key]));
   else if (event.key === 'PageUp' || event.key === 'PageDown') {
-    next = dateKeys.indexOf(shiftMonth(button.dataset.date, event.key === 'PageUp' ? -1 : 1));
+    const key = adjacentMonth(button.dataset.date, event.key === 'PageUp' ? -1 : 1);
+    next = dateKeys.indexOf(key);
   } else if (event.key === 'Home' || event.key === 'End') {
     const monthKeys = dateKeys.filter(key => key.slice(0, 2) === button.dataset.date.slice(0, 2));
     next = dateKeys.indexOf(event.key === 'Home' ? monthKeys[0] : monthKeys.at(-1));
   } else return;
   event.preventDefault();
+  markMonth(parseDateKey(dateKeys[next]).month);
   setDateFocus(dateKeys[next]);
   dateButtons.get(dateKeys[next]).focus();
 });
@@ -152,6 +154,7 @@ function syncSelection() {
   const button = dateButtons.get(key);
   button.classList.add('is-selected');
   setDateFocus(key);
+  markMonth(date.month);
   dialogReturnTarget = button;
   document.querySelector('#dialog-title').textContent = `${date.month}月${date.day}日`;
   document.querySelector('#dialog-ordinal').textContent = `DAY ${String(date.ordinal).padStart(3, '0')} / 366`;
@@ -170,7 +173,23 @@ function closeDate() {
   syncSelection();
 }
 
+function stepDialog(offset) {
+  const index = dateKeys.indexOf(selectedKey);
+  if (index < 0) return;
+  const key = dateKeys[(index + offset + dateKeys.length) % dateKeys.length];
+  history.replaceState(history.state, '', `#${key}`);
+  syncSelection();
+}
+
+document.querySelector('#previous-date').addEventListener('click', () => stepDialog(-1));
+document.querySelector('#next-date').addEventListener('click', () => stepDialog(1));
 document.querySelector('#dialog-close').addEventListener('click', closeDate);
+dialog.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.isComposing) return;
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  stepDialog(event.key === 'ArrowLeft' ? -1 : 1);
+});
 dialog.addEventListener('cancel', event => {
   event.preventDefault();
   closeDate();
@@ -183,6 +202,7 @@ dialog.addEventListener('click', event => {
 todayButton.addEventListener('click', () => {
   refreshToday();
   goToMonth(parseDateKey(lastTodayKey).month);
+  setDateFocus(lastTodayKey);
   dateButtons.get(lastTodayKey).focus({ preventScroll: true });
 });
 window.addEventListener('hashchange', syncSelection);

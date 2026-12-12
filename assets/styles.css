@@ -112,7 +112,10 @@ h1 { font-family: var(--serif); font-size: clamp(30px, 3.15vw, 43px); font-weigh
 .empty-state h3 { font-family: var(--serif); font-size: 19px; font-weight: 500; letter-spacing: .7px; margin-top: 23px; }
 .empty-state p { color: var(--muted); font-size: 12px; line-height: 2; margin-top: 13px; }
 .dialog-footer { display: flex; justify-content: space-between; padding: 18px 32px; background: #f6f1f7; color: #a08bad; font-size: 10px; letter-spacing: 1px; }
-.dialog-footer > span:last-child { font-size: 15px; }
+.dialog-footer button {
+  color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 8px;
+  padding: 6px 12px; font: inherit; cursor: pointer;
+}
 .noscript-message { padding: 30px; border: 1px solid var(--line); }
 @keyframes dialog-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
 @media (min-width: 1450px) { .hero { padding-block: 85px 78px; } }

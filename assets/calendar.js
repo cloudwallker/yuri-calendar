@@ -24,11 +24,11 @@ export function parseDateKey(key) {
   return { month, day, ordinal: MONTH_LENGTHS.slice(0, month - 1).reduce((sum, length) => sum + length, day) };
 }
 
-export function shiftMonth(key, offset) {
-  const date = parseDateKey(key);
-  if (!date || ![-1, 1].includes(offset)) return null;
-  const month = Math.min(12, Math.max(1, date.month + offset));
-  return pad(month) + '-' + pad(Math.min(date.day, MONTH_LENGTHS[month - 1]));
+export function adjacentMonth(key, direction) {
+  const current = parseDateKey(key);
+  if (!current || (direction !== -1 && direction !== 1)) return null;
+  const month = Math.max(1, Math.min(12, current.month + direction));
+  return pad(month) + '-' + pad(Math.min(current.day, MONTH_LENGTHS[month - 1]));
 }
 
 export function parseDateHash(hash) {
