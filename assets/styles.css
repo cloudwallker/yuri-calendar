@@ -212,3 +212,7 @@ body { font-size: 16px; line-height: 1.65; }
 button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--purple-dark); outline-offset: 4px; }
 @media (max-width: 1050px) { .calendar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 759px) { .calendar-grid { grid-template-columns: 1fr; } .month-jump { font-size: 14px; } .hero-description, .about-section > p { font-size: 15px; } .day-button { font-size: 15px; } .month-card { padding: 20px; } .header-link { font-size: 13px; } .calendar-heading { flex-wrap: wrap; } .today-button { font-size: 14px; } }
+
+.date-jump { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 18px; color: var(--purple-dark); font-size: 14px; }
+.date-jump input { width: 8em; border: 1px solid var(--line); padding: 10px 12px; min-height: 44px; border-radius: 12px; background: var(--card); color: var(--ink); font-size: 16px; }
+.date-jump input:focus-visible { outline: 2px solid var(--purple-dark); outline-offset: 2px; }

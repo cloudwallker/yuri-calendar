@@ -91,3 +91,11 @@ Press Page Up or Page Down to move one month. January 31 moves to February 29. T
 ## 在日期详情中跨月
 
 按 Page Up 或 Page Down 切换到相邻月份，1 月 31 日向后翻到 2 月 29 日。分享链接随日期更新，按 Esc 关闭后焦点回到选中的日期。
+
+## 直达日期 / Jump to a date
+
+在月份导航下输入 `2/29`、`02-29` 或全年第 `60` 天，即可打开同一个日期详情，地址栏会更新为 `#02-29`。全年序号固定为 1 到 366。
+
+Enter `2/29`, `02-29` or day `60` below the month navigation. Each opens the same shareable leap-day dialog. Ordinals always run from 1 to 366.
+
+`node --test scripts/calendar.test.mjs` checks all 366 dates.

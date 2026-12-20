@@ -47,6 +47,12 @@
         <div class="month-navigation-wrap">
           <nav class="month-navigation" id="month-navigation" aria-label="快速跳转月份"></nav>
         </div>
+        <form class="date-jump" id="date-jump">
+          <label for="date-query">直达日期</label>
+          <input id="date-query" placeholder="2/29 或 60" maxlength="12" required aria-describedby="date-error">
+          <button class="today-button" type="submit">查看日期</button>
+          <span role="status" id="date-error"></span>
+        </form>
         <div class="calendar-meta"><p>选择日期，回望往年同日的故事</p><span><span class="legend-dot" aria-hidden="true"></span>今天<span class="meta-divider" aria-hidden="true"></span>含 2 月 29 日</span></div>
         <p id="calendar-keyboard" class="keyboard-help">键盘浏览：方向键移动日期，Page Up / Page Down 切换月份，Home / End 跳到月初 / 月末，Enter 查看详情。</p>
         <div class="calendar-grid" id="calendar-grid" aria-describedby="calendar-keyboard"></div>

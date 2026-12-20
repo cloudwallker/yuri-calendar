@@ -1,4 +1,4 @@
-import { adjacentMonth, buildCalendar, parseDateKey, parseDateHash, todayKey } from './calendar.js';
+import { adjacentMonth, buildCalendar, parseDateKey, parseDateHash, parseDateQuery, todayKey } from './calendar.js';
 
 const grid = document.querySelector('#calendar-grid');
 const navigation = document.querySelector('#month-navigation');
@@ -101,6 +101,24 @@ grid.addEventListener('keydown', event => {
   markMonth(parseDateKey(dateKeys[next]).month);
   setDateFocus(dateKeys[next]);
   dateButtons.get(dateKeys[next]).focus();
+});
+
+const query = document.querySelector('#date-query');
+const error = document.querySelector('#date-error');
+query.addEventListener('input', () => {
+  error.textContent = '';
+  query.removeAttribute('aria-invalid');
+});
+document.querySelector('#date-jump').addEventListener('submit', event => {
+  event.preventDefault();
+  const key = parseDateQuery(query.value);
+  if (!key) {
+    error.textContent = '请输入有效月日（如 2/29）或全年序号（1 至 366）。';
+    query.setAttribute('aria-invalid', 'true');
+    query.focus();
+    return;
+  }
+  dateButtons.get(key).click();
 });
 
 function markMonth(month) {

@@ -43,3 +43,14 @@ export function todayKey(now = new Date()) {
   }).formatToParts(now);
   return `${parts.find(part => part.type === 'month').value}-${parts.find(part => part.type === 'day').value}`;
 }
+
+export function parseDateQuery(value) {
+  const query = value.trim();
+  if (/^\d{1,3}$/.test(query)) {
+    return buildCalendar().flatMap(month => month.days)[Number(query) - 1]?.key ?? null;
+  }
+  const parts = /^(\d{1,2})[-/](\d{1,2})$/.exec(query);
+  if (!parts) return null;
+  const key = pad(parts[1]) + '-' + pad(parts[2]);
+  return parseDateKey(key) ? key : null;
+}
